@@ -1,0 +1,98 @@
+# Pages CMS settings – this tells the editor which text and photos you can change.
+media:
+  input: images
+  output: /images
+  categories: [image]
+  rename: safe
+
+content:
+  - name: settings
+    label: Site settings & contact
+    type: file
+    path: _data/settings.yml
+    fields:
+      - { name: logo_first, label: "Logo (first part, white)", type: string }
+      - { name: logo_second, label: "Logo (second part, coloured)", type: string }
+      - { name: tagline, label: Footer tagline, type: string }
+      - { name: email, label: Email, type: string }
+      - { name: whatsapp, label: "WhatsApp number (shown on site)", type: string }
+      - { name: whatsapp_link, label: WhatsApp link, type: string, description: "Format: https://wa.me/977 + your number" }
+      - { name: canva_link, label: Canva portfolio link, type: string }
+      - { name: copyright, label: Copyright text, type: string }
+
+  - name: home
+    label: Home page
+    type: file
+    path: _data/home.yml
+    fields:
+      - { name: eyebrow, label: Small text above heading, type: string }
+      - { name: heading, label: Main heading, type: string }
+      - { name: subheading, label: Text under heading, type: text }
+      - name: stats
+        label: Numbers strip
+        type: object
+        list: true
+        fields:
+          - { name: number, label: Number, type: number }
+          - { name: label, label: Label, type: string }
+      - { name: cta_heading, label: Bottom banner heading, type: string }
+      - { name: cta_text, label: Bottom banner text, type: text }
+
+  - name: about
+    label: About page
+    type: file
+    path: _data/about.yml
+    fields:
+      - { name: intro, label: Banner text, type: string }
+      - { name: photo, label: Your photo, type: image }
+      - { name: small_heading, label: Small heading, type: string }
+      - { name: heading, label: Heading, type: string }
+      - { name: paragraphs, label: Paragraphs, type: text, list: true }
+      - { name: services_offered, label: Services I offer, type: string, list: true }
+      - { name: tools, label: Software & tools, type: string, list: true }
+
+  - name: services
+    label: Services page
+    type: file
+    path: _data/services.yml
+    fields:
+      - { name: intro, label: Banner text, type: string }
+      - name: items
+        label: Services
+        description: The first 3 also appear on the Home page.
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: description, label: Description, type: text }
+          - { name: image, label: Image, type: image }
+
+  - name: works
+    label: My Works page
+    type: file
+    path: _data/works.yml
+    fields:
+      - { name: intro, label: Banner text, type: string }
+      - { name: publications_heading, label: Publications heading, type: string }
+      - name: publications
+        label: Publications (flipbooks)
+        description: Paste the link from the src="..." part of a designrr embed code.
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: link, label: Flipbook link, type: string }
+      - name: galleries
+        label: Photo galleries
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Gallery title, type: string }
+          - { name: images, label: Photos, type: image, list: true }
+
+  - name: contact
+    label: Contact page
+    type: file
+    path: _data/contact.yml
+    fields:
+      - { name: intro, label: Banner text, type: string }

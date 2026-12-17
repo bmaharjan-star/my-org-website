@@ -46,7 +46,7 @@ document.querySelectorAll('img').forEach((img) => {
   const swap = () => {
     const box = document.createElement('div');
     box.className = 'img-missing ' + img.className;
-    box.textContent = 'Add ' + img.getAttribute('src');
+    box.textContent = 'Photo not uploaded yet';
     box.classList.add('visible');
     img.replaceWith(box);
   };

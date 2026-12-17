@@ -1,0 +1,4 @@
+# Jekyll settings (GitHub Pages builds the site from these files automatically)
+title: Bijen Maharjan
+exclude:
+  - README.md

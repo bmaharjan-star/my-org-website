@@ -1,0 +1,30 @@
+intro: A selection of publications, branding and print projects.
+publications_heading: Publications & Flipbooks
+publications:
+  - title: Publication 1
+    link: https://designrr.page/?id=498618&token=840643752&type=FP&h=2639
+  - title: Publication 2
+    link: https://designrr.page/?id=516842&token=3335272048&type=FP&h=3277
+  - title: Publication 3
+    link: https://designrr.page/?id=411951&token=1552027155&type=FP&h=3163
+  - title: Publication 4
+    link: https://designrr.page/?id=411947&token=3769569119&type=FP&h=8737
+  - title: Publication 5
+    link: https://designrr.page/?id=411945&token=3063093664&type=FP&h=6509
+  - title: Publication 6
+    link: https://designrr.page/?id=408248&token=2013482123&type=FP&h=9053
+  - title: Publication 7
+    link: https://designrr.page/?id=408247&token=1801359984&type=FP&h=8681
+  - title: Publication 8
+    link: https://designrr.page/?id=408245&token=3007705587&type=FP&h=9951
+galleries:
+  - title: Freelance Projects
+    images:
+      - /images/freelance-1.jpg
+      - /images/freelance-2.jpg
+      - /images/freelance-3.jpg
+      - /images/freelance-4.jpg
+  - title: UNICEF Project
+    images:
+      - /images/unicef-1.jpg
+      - /images/unicef-2.jpg
