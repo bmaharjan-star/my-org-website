@@ -3,37 +3,98 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Home | Bijen Maharjan</title>
+  <title>Home | Bijen Maharjan – Graphic Designer</title>
+  <meta name="description" content="Bijen Maharjan – professional graphic design, branding and print production in Kathmandu.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <a class="logo" href="index.html">bijenmaharjan</a>
-    <nav>
-      <a href="index.html" class="active">Home</a>
-      <a href="about.html">About</a>
-      <a href="services.html">Services</a>
-      <a href="my-works.html">My Works</a>
-      <a href="contact.html">Contact</a>
-    </nav>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">bijen<span>maharjan</span></a>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <nav class="main-nav">
+        <a href="index.html" class="active">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="my-works.html">My Works</a>
+        <a href="contact.html">Contact</a>
+        <a class="nav-cta" href="contact.html">Hire Me</a>
+      </nav>
+    </div>
   </header>
 
   <section class="hero">
-    <h1>Professional Graphic Designs &amp; Printing</h1>
-    <p>Your Vision, Our Creation. Branding, Digital &amp; Print.</p>
-    <a class="button" href="contact.html">Hire Us</a>
+    <div class="hero-shapes"><span></span><span></span><span></span></div>
+    <div class="container hero-inner">
+      <p class="eyebrow reveal">Graphic Designer · Kathmandu</p>
+      <h1 class="reveal delay-1">Professional Graphic Designs <span class="accent">&amp;</span> Printing</h1>
+      <p class="lead reveal delay-2">Your Vision, Our Creation. Branding, Digital &amp; Print.</p>
+      <div class="hero-buttons reveal delay-3">
+        <a class="button" href="contact.html">Hire Me</a>
+        <a class="button button-outline" href="my-works.html">View My Work</a>
+      </div>
+    </div>
   </section>
 
-  <main>
-    <h2>Get in Touch</h2>
-    <div class="contact-box">
-      <p><strong>WhatsApp:</strong> <a href="https://wa.me/9779841557764">9841557764</a></p>
-      <p><strong>Email:</strong> <a href="mailto:bjnmhj@gmail.com">bjnmhj@gmail.com</a></p>
+  <section class="stats">
+    <div class="container stats-grid">
+      <div class="stat reveal"><strong data-count="12">0</strong><span>+ years experience</span></div>
+      <div class="stat reveal delay-1"><strong data-count="8">0</strong><span>featured publications</span></div>
+      <div class="stat reveal delay-2"><strong data-count="5">0</strong><span>design &amp; print services</span></div>
     </div>
-  </main>
+  </section>
 
-  <footer>
-    <p>© 2026 Bijenmaharjan.com.np. All rights reserved.</p>
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow reveal">What I do</p>
+        <h2 class="reveal delay-1">Services</h2>
+      </div>
+      <div class="grid">
+        <article class="card reveal delay-0">
+          <div class="card-img"><img src="images/logo-design.jpg" alt="Logo Design" loading="lazy"></div>
+          <div class="card-body"><h3>Logo Design</h3><p>Distinctive marks and brand identities that people remember.</p></div>
+        </article>
+        <article class="card reveal delay-1">
+          <div class="card-img"><img src="images/book-design.jpg" alt="Book Design & Printing" loading="lazy"></div>
+          <div class="card-body"><h3>Book Design &amp; Printing</h3><p>Cover and interior layout, prepared for print.</p></div>
+        </article>
+        <article class="card reveal delay-2">
+          <div class="card-img"><img src="images/card-design.jpg" alt="Card Design" loading="lazy"></div>
+          <div class="card-body"><h3>Card Design</h3><p>Business cards and invitations that make an impression.</p></div>
+        </article>
+      </div>
+      <p class="center reveal"><a class="button button-outline dark" href="services.html">All services</a></p>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container cta-inner reveal">
+      <h2>Have a project in mind?</h2>
+      <p>Yearbooks, reports, branding or print – let's make it happen.</p>
+      <a class="button" href="https://wa.me/9779841557764" target="_blank" rel="noopener">Chat on WhatsApp</a>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <a class="logo" href="index.html">bijen<span>maharjan</span></a>
+        <p>Your Vision, Our Creation.<br>Branding, Digital &amp; Print.</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p><a href="mailto:bjnmhj@gmail.com">bjnmhj@gmail.com</a><br><a href="https://wa.me/9779841557764" target="_blank" rel="noopener">WhatsApp: 9841557764</a></p>
+      </div>
+    </div>
+    <p class="copyright">© 2026 Bijenmaharjan.com.np. All rights reserved.</p>
   </footer>
+  <a class="whatsapp-float" href="https://wa.me/9779841557764" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>
+  </a>
+  <script src="script.js"></script>
 </body>
 </html>
