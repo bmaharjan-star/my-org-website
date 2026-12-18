@@ -1,9 +1,11 @@
 /* =========================================================
    Bijen Maharjan – Portfolio styles
-   Change the colours here to restyle the whole site
+   Colours and font are set in the editor (Theme & colours).
+   The values below are only fallbacks.
    ========================================================= */
 :root {
   --navy: #0f172a;
+  --hero: #3b0764;
   --navy-2: #1e293b;
   --accent: #f43f5e;
   --accent-2: #fb923c;
@@ -15,7 +17,7 @@
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; font-family: "Poppins", "Segoe UI", Arial, sans-serif; color: var(--text); line-height: 1.7; background: #fff; }
+body { margin: 0; font-family: var(--font, "Poppins"), "Segoe UI", Arial, sans-serif; color: var(--text); line-height: 1.7; background: #fff; }
 img { max-width: 100%; display: block; }
 a { color: var(--accent); text-decoration: none; }
 h1, h2, h3, h4 { color: var(--navy); line-height: 1.25; margin: 0 0 12px; }
@@ -26,18 +28,18 @@ h1, h2, h3, h4 { color: var(--navy); line-height: 1.25; margin: 0 0 12px; }
 
 /* ---------- Buttons ---------- */
 .button { display: inline-block; padding: 13px 30px; border-radius: 50px; font-weight: 600; color: #fff;
-  background: linear-gradient(90deg, var(--accent), var(--accent-2)); box-shadow: 0 8px 20px rgba(244,63,94,.35);
+  background: linear-gradient(90deg, var(--accent), var(--accent-2)); box-shadow: 0 8px 20px color-mix(in srgb, var(--accent) 35%, transparent);
   transition: transform .3s, box-shadow .3s; }
-.button:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(244,63,94,.45); }
+.button:hover { transform: translateY(-3px); box-shadow: 0 12px 28px color-mix(in srgb, var(--accent) 45%, transparent); }
 .button-outline { background: transparent; border: 2px solid #fff; box-shadow: none; }
 .button-outline:hover { background: #fff; color: var(--navy); box-shadow: none; }
 .button-outline.dark { border-color: var(--navy); color: var(--navy); }
 .button-outline.dark:hover { background: var(--navy); color: #fff; }
 
 /* ---------- Header ---------- */
-.site-header { position: sticky; top: 0; z-index: 50; background: rgba(15,23,42,.85); backdrop-filter: blur(10px);
+.site-header { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--navy) 85%, transparent); backdrop-filter: blur(10px);
   transition: box-shadow .3s, background .3s; }
-.site-header.scrolled { background: rgba(15,23,42,.97); box-shadow: 0 4px 20px rgba(0,0,0,.25); }
+.site-header.scrolled { background: color-mix(in srgb, var(--navy) 97%, transparent); box-shadow: 0 4px 20px rgba(0,0,0,.25); }
 .header-inner { display: flex; align-items: center; justify-content: space-between; height: 70px; }
 .logo { font-size: 1.4rem; font-weight: 700; color: #fff; }
 .logo span { color: var(--accent); }
@@ -53,7 +55,7 @@ h1, h2, h3, h4 { color: var(--navy); line-height: 1.25; margin: 0 0 12px; }
 
 /* ---------- Home hero ---------- */
 .hero { position: relative; overflow: hidden; color: #fff; padding: 140px 0 120px;
-  background: linear-gradient(-45deg, #0f172a, #1e293b, #3b0764, #0f172a); background-size: 400% 400%;
+  background: linear-gradient(-45deg, var(--navy), var(--navy-2), var(--hero), var(--navy)); background-size: 400% 400%;
   animation: gradientMove 15s ease infinite; }
 .hero h1 { color: #fff; font-size: clamp(2.2rem, 5vw, 3.8rem); max-width: 800px; }
 .hero .lead { font-size: 1.2rem; color: #cbd5e1; max-width: 600px; }
@@ -67,7 +69,7 @@ h1, h2, h3, h4 { color: var(--navy); line-height: 1.25; margin: 0 0 12px; }
 
 /* ---------- Inner page hero ---------- */
 .page-hero { color: #fff; text-align: center; padding: 90px 0 70px;
-  background: linear-gradient(-45deg, #0f172a, #1e293b, #3b0764, #0f172a); background-size: 400% 400%;
+  background: linear-gradient(-45deg, var(--navy), var(--navy-2), var(--hero), var(--navy)); background-size: 400% 400%;
   animation: gradientMove 15s ease infinite; }
 .page-hero h1 { color: #fff; font-size: clamp(2rem, 4vw, 3rem); }
 .page-hero p { color: #cbd5e1; margin: 0; }
@@ -149,7 +151,7 @@ h1, h2, h3, h4 { color: var(--navy); line-height: 1.25; margin: 0 0 12px; }
 .site-footer h4 { color: #fff; }
 .site-footer a:not(.logo) { color: #cbd5e1; }
 .site-footer a:not(.logo):hover { color: var(--accent); }
-.copyright { text-align: center; border-top: 1px solid #1e293b; margin-top: 40px; padding-top: 20px; font-size: .85rem; }
+.copyright { text-align: center; border-top: 1px solid var(--navy-2); margin-top: 40px; padding-top: 20px; font-size: .85rem; }
 
 /* ---------- Floating WhatsApp button ---------- */
 .whatsapp-float { position: fixed; right: 22px; bottom: 22px; width: 56px; height: 56px; border-radius: 50%; background: #25d366;

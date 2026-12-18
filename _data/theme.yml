@@ -1,0 +1,11 @@
+dark: "#0f172a"
+dark_2: "#1e293b"
+hero_glow: "#3b0764"
+accent: "#f43f5e"
+accent_2: "#fb923c"
+text: "#334155"
+muted: "#64748b"
+light: "#f8fafc"
+font: Poppins
+corner_radius: 14
+animations: true

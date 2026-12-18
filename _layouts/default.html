@@ -8,8 +8,21 @@
   <meta name="description" content="Bijen Maharjan – professional graphic design, branding and print production in Kathmandu.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+{%- assign t = site.data.theme %}
+  <link href="https://fonts.googleapis.com/css2?family={{ t.font | default: "Poppins" | replace: " ", "+" }}:wght@300;400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
+  <style>
+    :root {
+      --navy: {{ t.dark }}; --navy-2: {{ t.dark_2 }}; --hero: {{ t.hero_glow }};
+      --accent: {{ t.accent }}; --accent-2: {{ t.accent_2 }};
+      --text: {{ t.text }}; --muted: {{ t.muted }}; --light: {{ t.light }};
+      --font: "{{ t.font | default: "Poppins" }}"; --radius: {{ t.corner_radius | default: 14 }}px;
+    }
+    {%- if t.animations == false %}
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+    {%- endif %}
+  </style>
 </head>
 <body>
   <header class="site-header">

@@ -6,6 +6,27 @@ media:
   rename: safe
 
 content:
+  - name: theme
+    label: Theme & colours
+    type: file
+    path: _data/theme.yml
+    fields:
+      - { name: dark, label: Dark background colour, type: string, description: "Header, footer and banners. Use a colour code like #0f172a" }
+      - { name: dark_2, label: Second dark colour, type: string, description: "Numbers strip and banner gradient" }
+      - { name: hero_glow, label: Banner glow colour, type: string, description: "The colour that moves in the banner background" }
+      - { name: accent, label: Main accent colour, type: string, description: "Buttons, links and highlights" }
+      - { name: accent_2, label: Second accent colour, type: string, description: "Blends with the main accent in buttons and banners" }
+      - { name: text, label: Text colour, type: string }
+      - { name: muted, label: Light text colour, type: string, description: "Descriptions and small text" }
+      - { name: light, label: Light section background, type: string }
+      - name: font
+        label: Font
+        type: select
+        options:
+          values: [Poppins, Montserrat, Inter, Raleway, Lato, Open Sans, Nunito, Playfair Display, Roboto]
+      - { name: corner_radius, label: Corner roundness (px), type: number, description: "0 = square corners, 14 = current, 24 = very round" }
+      - { name: animations, label: Animations on, type: boolean }
+
   - name: settings
     label: Site settings & contact
     type: file
