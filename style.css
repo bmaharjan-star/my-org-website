@@ -98,35 +98,43 @@ h1, h2, h3, h4 { color: var(--navy); line-height: 1.25; margin: 0 0 12px; }
 .card-body { padding: 22px 24px 26px; }
 .card-body p { margin: 0; color: var(--muted); }
 
-/* ---------- My Works: filters ---------- */
-.filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: -20px 0 40px; }
-.filter { font: inherit; font-size: .9rem; padding: 8px 20px; border-radius: 50px; border: 1px solid #e2e8f0; background: #fff;
-  color: var(--text); cursor: pointer; transition: all .3s; }
-.filter:hover { border-color: var(--accent); color: var(--accent); }
-.filter.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+/* ---------- My Works: dark showcase carousel ---------- */
+.showcase { background: var(--navy); color: #cbd5e1; padding: 90px 0 80px; overflow: hidden; }
+.showcase h2 { color: #fff; font-size: clamp(1.9rem, 4vw, 2.8rem); margin: 0; }
+.showcase .eyebrow { color: var(--accent-2); }
+.showcase-sub { color: #94a3b8; margin: 6px 0 0; }
+.showcase-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 40px; }
+.showcase-arrows { display: flex; gap: 12px; }
+.showcase-arrows button { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  border: 1px solid #334155; background: transparent; color: #fff; transition: background .3s, border-color .3s, transform .3s; }
+.showcase-arrows .sc-next { background: var(--accent); border-color: var(--accent); }
+.showcase-arrows button:hover { transform: scale(1.08); }
 
-/* ---------- My Works: publication cards ---------- */
-.pub-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 28px; }
-.pub-card { font: inherit; text-align: left; background: none; border: 0; padding: 0; cursor: pointer; color: inherit;
-  transition: transform .4s ease, opacity .4s ease; }
-.pub-card.hide { display: none; }
-.pub-cover { position: relative; display: block; aspect-ratio: 3 / 4; border-radius: var(--radius); overflow: hidden;
-  background: linear-gradient(135deg, #e2e8f0, #cbd5e1); box-shadow: var(--shadow); transition: box-shadow .4s, transform .4s; }
-.pub-cover img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+.sc-stage { position: relative; height: 420px; outline: none; touch-action: pan-y; }
+.sc-item { position: absolute; left: 50%; top: 10px; width: 280px; aspect-ratio: 3 / 4; padding: 0; border: 0; cursor: pointer;
+  border-radius: 8px; overflow: hidden; background: #1e293b; margin-left: -140px;
+  transition: transform .55s cubic-bezier(.2,.8,.2,1), opacity .55s ease, box-shadow .55s ease, filter .55s ease; }
+.sc-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sc-item.landscape img { object-fit: contain; background: var(--navy-2); }
+.sc-item.is-active { box-shadow: 0 40px 70px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.08); }
+.sc-item:not(.is-active) { filter: brightness(.55) saturate(.8); }
+.sc-item:not(.is-active):hover { filter: brightness(.8); }
+.sc-item.is-active:hover { transform: translateX(0) scale(1.03) !important; }
+.sc-stage:focus-visible .sc-item.is-active { outline: 3px solid var(--accent-2); outline-offset: 4px; }
 .mini-preview { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .mini-preview iframe { width: 1000px; height: 1334px; border: 0; transform-origin: 0 0; background: #fff; }
-.pub-overlay { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 24px;
-  background: linear-gradient(to top, color-mix(in srgb, var(--navy) 85%, transparent), transparent 60%);
-  opacity: 0; transition: opacity .4s; }
-.pub-view { display: inline-flex; align-items: center; gap: 8px; color: #fff; font-weight: 600; font-size: .9rem;
-  padding: 9px 18px; border-radius: 50px; background: var(--accent); transform: translateY(12px); transition: transform .4s; }
-.pub-card:hover .pub-cover, .pub-card:focus-visible .pub-cover { transform: translateY(-8px); box-shadow: 0 22px 40px rgba(15,23,42,.18); }
-.pub-card:hover .pub-overlay, .pub-card:focus-visible .pub-overlay { opacity: 1; }
-.pub-card:hover .pub-view { transform: none; }
-.pub-card:hover .pub-cover img { transform: scale(1.06); }
-.pub-meta { display: block; padding: 14px 4px 0; }
-.pub-cat { display: block; font-size: .75rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--accent); font-weight: 600; }
-.pub-title { display: block; font-weight: 600; color: var(--navy); font-size: 1rem; }
+
+.sc-caption { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; margin-top: 30px; }
+.sc-meta { margin: 0; font-size: .78rem; letter-spacing: 2px; font-weight: 600; text-transform: uppercase; color: var(--accent-2); min-height: 1em; }
+.sc-title { margin: 0; color: #fff; font-size: 1.7rem; }
+.sc-open { display: inline-flex; align-items: center; gap: 8px; border: 0; font: inherit; font-weight: 600; cursor: pointer;
+  background: #fff; color: var(--navy); box-shadow: none; }
+.sc-open:hover { box-shadow: 0 10px 24px rgba(0,0,0,.35); }
+.sc-dots { display: flex; gap: 8px; margin-top: 10px; }
+.sc-dot { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 8px; background: #475569; cursor: pointer; transition: width .35s, background .35s; }
+.sc-dot.is-active { width: 28px; background: var(--accent); }
+.sc-caption .sc-title, .sc-caption .sc-meta { animation: captionIn .45s ease; }
+@keyframes captionIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
 /* ---------- My Works: photo galleries ---------- */
 .photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
@@ -226,7 +234,9 @@ h1, h2, h3, h4 { color: var(--navy); line-height: 1.25; margin: 0 0 12px; }
   .hero { padding: 100px 0 80px; }
   .section { padding: 60px 0; }
   .stats-grid { grid-template-columns: 1fr; }
-  .pub-grid { grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .sc-stage { height: 330px; }
+  .sc-item { width: 210px; margin-left: -105px; }
+  .showcase-arrows { display: none; }
   .viewer { padding: 0; }
   .viewer-box { height: 100vh; border-radius: 0; }
 }

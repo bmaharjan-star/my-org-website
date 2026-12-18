@@ -54,34 +54,85 @@ document.querySelectorAll('img').forEach((img) => {
   else img.addEventListener('error', swap);
 });
 
-// ===== My Works: small live previews (scaled to fit each card) =====
-const previews = document.querySelectorAll('.mini-preview iframe');
-function fitPreviews() {
-  previews.forEach((f) => { f.style.transform = 'scale(' + f.parentElement.offsetWidth / 1000 + ')'; });
-}
-if (previews.length) {
-  fitPreviews();
-  window.addEventListener('resize', fitPreviews);
-  const pio = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (e.isIntersecting) { e.target.src = e.target.dataset.preview; pio.unobserve(e.target); }
-    });
-  }, { rootMargin: '200px' });
-  previews.forEach((f) => pio.observe(f));
-}
+// ===== My Works: dark showcase carousel =====
+const stage = document.querySelector('.sc-stage');
+if (stage) {
+  const items = [...stage.querySelectorAll('.sc-item')];
+  const dots = [...document.querySelectorAll('.sc-dot')];
+  const metaEl = document.querySelector('.sc-meta');
+  const titleEl = document.querySelector('.sc-title');
+  const openBtn = document.querySelector('.sc-open');
+  let active = 0;
 
-// ===== My Works: category filters =====
-document.querySelectorAll('.filter').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.filter').forEach((b) => b.classList.remove('active'));
-    btn.classList.add('active');
-    const f = btn.dataset.filter;
-    document.querySelectorAll('.pub-card').forEach((card) => {
-      card.classList.toggle('hide', f !== 'all' && card.dataset.category !== f);
-    });
-    fitPreviews && previews.length && fitPreviews();
+  // Landscape covers are shown whole instead of cropped
+  items.forEach((item) => {
+    const img = item.querySelector('img');
+    if (!img) return;
+    const check = () => { if (img.naturalWidth > img.naturalHeight) item.classList.add('landscape'); };
+    img.complete ? check() : img.addEventListener('load', check);
   });
-});
+
+  const layout = () => {
+    const small = window.innerWidth < 560;
+    const gap = small ? 150 : 230;
+    items.forEach((item, i) => {
+      let off = i - active;
+      const n = items.length;
+      if (off > n / 2) off -= n;          // wrap around so it loops
+      if (off < -n / 2) off += n;
+      const abs = Math.abs(off);
+      const scale = abs === 0 ? 1 : abs === 1 ? 0.74 : 0.56;
+      const x = off === 0 ? 0 : Math.sign(off) * (gap + (abs - 1) * gap * 0.78);
+      item.style.transform = 'translateX(' + x + 'px) scale(' + scale + ')';
+      item.style.opacity = abs > 2 ? 0 : 1;
+      item.style.zIndex = 10 - abs;
+      item.style.pointerEvents = abs > 2 ? 'none' : '';
+      item.classList.toggle('is-active', off === 0);
+      item.tabIndex = -1;
+    });
+    dots.forEach((d, i) => { d.classList.toggle('is-active', i === active); d.setAttribute('aria-selected', i === active); });
+    const cur = items[active];
+    metaEl.textContent = cur.dataset.meta;
+    titleEl.textContent = cur.dataset.title;
+    [metaEl, titleEl].forEach((el) => { el.style.animation = 'none'; el.offsetHeight; el.style.animation = ''; });
+    fitPreviews();
+  };
+  const go = (i) => { active = (i + items.length) % items.length; layout(); };
+
+  // Small live previews for publications without a cover image
+  const previews = stage.querySelectorAll('.mini-preview iframe');
+  function fitPreviews() {
+    previews.forEach((f) => { f.style.transform = 'scale(' + f.parentElement.offsetWidth / 1000 + ')'; });
+  }
+  previews.forEach((f) => { f.src = f.dataset.preview; });
+
+  document.querySelector('.sc-prev').addEventListener('click', () => go(active - 1));
+  document.querySelector('.sc-next').addEventListener('click', () => go(active + 1));
+  dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
+  let swiped = false;
+  items.forEach((item, i) => item.addEventListener('click', () => {
+    if (swiped) { swiped = false; return; }
+    if (i === active) openBtn.click(); else go(i);
+  }));
+  stage.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') go(active - 1);
+    if (e.key === 'ArrowRight') go(active + 1);
+    if (e.key === 'Enter') openBtn.click();
+  });
+
+  // Swipe on phones
+  let startX = null;
+  stage.addEventListener('pointerdown', (e) => { startX = e.clientX; });
+  stage.addEventListener('pointerup', (e) => {
+    if (startX === null) return;
+    const dx = e.clientX - startX;
+    if (Math.abs(dx) > 40) { swiped = true; go(active + (dx < 0 ? 1 : -1)); setTimeout(() => { swiped = false; }, 300); }
+    startX = null;
+  });
+
+  window.addEventListener('resize', layout);
+  layout();
+}
 
 // ===== Pop-up viewer for flipbooks and photos =====
 const viewer = document.querySelector('.viewer');
@@ -109,16 +160,19 @@ if (viewer) {
     if (lastFocus) lastFocus.focus();
   };
 
-  document.querySelectorAll('.pub-card').forEach((card) => {
-    card.addEventListener('click', () => {
+  const scOpen = document.querySelector('.sc-open');
+  if (scOpen) {
+    scOpen.addEventListener('click', () => {
+      const cur = document.querySelector('.sc-item.is-active');
+      if (!cur) return;
       const iframe = document.createElement('iframe');
-      iframe.src = card.dataset.src;
-      iframe.title = card.dataset.title;
+      iframe.src = cur.dataset.src;
+      iframe.title = cur.dataset.title;
       iframe.allowFullscreen = true;
-      open('', card.dataset.title, card.dataset.src, false);
+      open('', cur.dataset.title, cur.dataset.src, false);
       body.appendChild(iframe);
     });
-  });
+  }
   document.querySelectorAll('.photo').forEach((p) => {
     p.addEventListener('click', () => {
       const img = p.querySelector('img');
