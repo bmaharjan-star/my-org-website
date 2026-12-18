@@ -4,39 +4,62 @@ title: My Works
 nav: works
 ---
 {%- assign w = site.data.works -%}
+{%- assign cats = w.publications | map: "category" | compact | uniq -%}
   <section class="section">
     <div class="container">
       <div class="section-head">
         <p class="eyebrow reveal">Portfolio highlights</p>
         <h2 class="reveal delay-1">{{ w.publications_heading | escape }}</h2>
-        <p class="reveal delay-2">Scroll inside each preview, or open it full screen.</p>
+        <p class="reveal delay-2">Click any cover to open the full flipbook.</p>
       </div>
-      <div class="works-grid">
+
+      {%- if cats.size > 1 %}
+      <div class="filters reveal">
+        <button class="filter active" data-filter="all">All</button>
+        {%- for c in cats %}
+        <button class="filter" data-filter="{{ c | slugify }}">{{ c | escape }}</button>
+        {%- endfor %}
+      </div>
+      {%- endif %}
+
+      <div class="pub-grid">
         {%- for pub in w.publications %}
-        <article class="work-card reveal">
-          <div class="work-frame"><iframe src="{{ pub.link | escape }}" title="{{ pub.title | escape }}" loading="lazy" allowfullscreen></iframe></div>
-          <div class="work-info">
-            <h3>{{ pub.title | escape }}</h3>
-            <a href="{{ pub.link | escape }}" target="_blank" rel="noopener">Open full view →</a>
-          </div>
-        </article>
+        <button class="pub-card reveal" data-category="{{ pub.category | slugify }}" data-src="{{ pub.link | escape }}" data-title="{{ pub.title | escape }}">
+          <span class="pub-cover">
+            {%- if pub.cover %}
+            <img src="{{ pub.cover }}" alt="{{ pub.title | escape }}" loading="lazy">
+            {%- else %}
+            <span class="mini-preview"><iframe data-preview="{{ pub.link | escape }}" title="" tabindex="-1" scrolling="no" aria-hidden="true"></iframe></span>
+            {%- endif %}
+            <span class="pub-overlay"><span class="pub-view">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+              View flipbook</span></span>
+          </span>
+          <span class="pub-meta">
+            {%- if pub.category %}<span class="pub-cat">{{ pub.category | escape }}{% if pub.year %} · {{ pub.year }}{% endif %}</span>{% endif %}
+            <span class="pub-title">{{ pub.title | escape }}</span>
+          </span>
+        </button>
         {%- endfor %}
       </div>
     </div>
   </section>
 
-  <section class="section alt">
+  {%- for g in w.galleries %}
+  <section class="section{% cycle ' alt', '' %}">
     <div class="container">
-      {%- for g in w.galleries %}
       <div class="section-head"><h2 class="reveal">{{ g.title | escape }}</h2></div>
-      <div class="gallery">
+      <div class="photo-grid">
         {%- for img in g.images %}
-        <img class="reveal" src="{{ img }}" alt="{{ g.title | escape }} {{ forloop.index }}" loading="lazy">
+        <button class="photo reveal" data-full="{{ img }}" aria-label="Enlarge {{ g.title | escape }} {{ forloop.index }}">
+          <img src="{{ img }}" alt="{{ g.title | escape }} {{ forloop.index }}" loading="lazy">
+          <span class="photo-zoom">+</span>
+        </button>
         {%- endfor %}
       </div>
-      {%- endfor %}
     </div>
   </section>
+  {%- endfor %}
 
   <section class="cta">
     <div class="container cta-inner reveal">
@@ -45,3 +68,15 @@ nav: works
       <a class="button" href="{{ site.data.settings.canva_link }}" target="_blank" rel="noopener">View Canva Portfolio</a>
     </div>
   </section>
+
+  <!-- Pop-up viewer for flipbooks and photos -->
+  <div class="viewer" hidden>
+    <div class="viewer-box" role="dialog" aria-modal="true" aria-label="Viewer">
+      <div class="viewer-bar">
+        <span class="viewer-title"></span>
+        <a class="viewer-open" href="#" target="_blank" rel="noopener">Open in new tab ↗</a>
+        <button class="viewer-close" aria-label="Close">✕</button>
+      </div>
+      <div class="viewer-body"></div>
+    </div>
+  </div>

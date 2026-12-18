@@ -53,3 +53,84 @@ document.querySelectorAll('img').forEach((img) => {
   if (img.complete && img.naturalWidth === 0) swap();
   else img.addEventListener('error', swap);
 });
+
+// ===== My Works: small live previews (scaled to fit each card) =====
+const previews = document.querySelectorAll('.mini-preview iframe');
+function fitPreviews() {
+  previews.forEach((f) => { f.style.transform = 'scale(' + f.parentElement.offsetWidth / 1000 + ')'; });
+}
+if (previews.length) {
+  fitPreviews();
+  window.addEventListener('resize', fitPreviews);
+  const pio = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.src = e.target.dataset.preview; pio.unobserve(e.target); }
+    });
+  }, { rootMargin: '200px' });
+  previews.forEach((f) => pio.observe(f));
+}
+
+// ===== My Works: category filters =====
+document.querySelectorAll('.filter').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter').forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.filter;
+    document.querySelectorAll('.pub-card').forEach((card) => {
+      card.classList.toggle('hide', f !== 'all' && card.dataset.category !== f);
+    });
+    fitPreviews && previews.length && fitPreviews();
+  });
+});
+
+// ===== Pop-up viewer for flipbooks and photos =====
+const viewer = document.querySelector('.viewer');
+if (viewer) {
+  const box = viewer.querySelector('.viewer-box');
+  const body = viewer.querySelector('.viewer-body');
+  const title = viewer.querySelector('.viewer-title');
+  const openLink = viewer.querySelector('.viewer-open');
+  let lastFocus = null;
+
+  const open = (html, label, url, isPhoto) => {
+    lastFocus = document.activeElement;
+    body.innerHTML = html;
+    title.textContent = label;
+    openLink.href = url;
+    box.classList.toggle('is-photo', isPhoto);
+    viewer.hidden = false;
+    document.body.style.overflow = 'hidden';
+    viewer.querySelector('.viewer-close').focus();
+  };
+  const close = () => {
+    viewer.hidden = true;
+    body.innerHTML = '';
+    document.body.style.overflow = '';
+    if (lastFocus) lastFocus.focus();
+  };
+
+  document.querySelectorAll('.pub-card').forEach((card) => {
+    card.addEventListener('click', () => {
+      const iframe = document.createElement('iframe');
+      iframe.src = card.dataset.src;
+      iframe.title = card.dataset.title;
+      iframe.allowFullscreen = true;
+      open('', card.dataset.title, card.dataset.src, false);
+      body.appendChild(iframe);
+    });
+  });
+  document.querySelectorAll('.photo').forEach((p) => {
+    p.addEventListener('click', () => {
+      const img = p.querySelector('img');
+      if (!img) return;
+      const big = document.createElement('img');
+      big.src = p.dataset.full;
+      big.alt = img.alt;
+      open('', img.alt, p.dataset.full, true);
+      body.appendChild(big);
+    });
+  });
+  viewer.querySelector('.viewer-close').addEventListener('click', close);
+  viewer.addEventListener('click', (e) => { if (e.target === viewer) close(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !viewer.hidden) close(); });
+}
