@@ -240,3 +240,7 @@ h1, h2, h3, h4 { color: var(--navy); line-height: 1.25; margin: 0 0 12px; }
   .viewer { padding: 0; }
   .viewer-box { height: 100vh; border-radius: 0; }
 }
+/* ---------- Centre the photo galleries ---------- */
+.photo-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+.photo-grid .photo { flex: 0 0 240px; width: 240px; }
+@media (max-width: 560px) { .photo-grid .photo { flex-basis: calc(50% - 8px); width: calc(50% - 8px); } }
